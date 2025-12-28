@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💖 Love Universe KUCING + PANDA + UNICORN + FOX</title>
+    <style>
+        /* SEMUA CSS SAMA PERSIS - IDENTIK 100% */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            height: 100vh; overflow: hidden;
+            background: radial-gradient(circle at 30% 20%, #1a0033 0%, #000428 50%, #000 100%);
+            font-family: 'Poppins', sans-serif;
+            position: relative;
+        }
+        
+        /* LATAR BELAKANG - IDENTIK */
+        .stars-bg, .hearts-float, .rocket-container { 
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            z-index: 1; pointer-events: none; 
+        }
+        .star { position: absolute; background: #ffd700; border-radius: 50%; box-shadow: 0 0 8px #ffd700; animation: twinkle 3s infinite; }
+        .star.tiny { width: 1px; height: 1px; }
+        .star.small { width: 2px; height: 2px; }
+        .star.medium { width: 3px; height: 3px; }
+        @keyframes twinkle { 0%,100% { opacity: 0.2; transform: scale(1); } 50% { opacity: 1; transform: scale(1.8); } }
+        
+        .heart { position: absolute; font-size: 1.2em; animation: floatUp 14s linear infinite; color: #ff69b4; text-shadow: 0 0 10px #ff1493; }
+        @keyframes floatUp { 
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 1; transform: scale(1); }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) scale(1.1); opacity: 0; } 
+        }
+        
+        .rocket { position: absolute; font-size: 2.2em; filter: drop-shadow(0 0 12px #ffd700); }
+        .rocket.path1 { animation: path1 18s linear infinite; }
+        .rocket.path2 { animation: path2 20s linear infinite; }
+        .rocket.path3 { animation: path3 16s linear infinite; }
+        @keyframes path1 { 0% { left: -10%; top: 30%; opacity: 0; } 10% { opacity: 1; } 100% { left: 110%; top: 60%; opacity: 0; } }
+        @keyframes path2 { 0% { left: -10%; top: 60%; opacity: 0; } 10% { opacity: 1; } 100% { left: 110%; top: 40%; opacity: 0; } }
+        @keyframes path3 { 0% { left: -10%; top: 10%; opacity: 0; } 10% { opacity: 1; } 100% { left: 110%; top: 50%; opacity: 0; } }
+        
+        /* ICON NAV - IDENTIK 5 ICON */
+        .nav-container {
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            display: flex; flex-direction: column; gap: 25px; z-index: 100;
+        }
+        .nav-icon {
+            width: 70px; height: 70px; border-radius: 50%;
+            background: linear-gradient(145deg, rgba(255,255,255,0.25), rgba(255,255,255,0.1));
+            backdrop-filter: blur(20px); border: 3px solid rgba(255,255,255,0.5);
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            font-size: 2.5em; color: #ffd700;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+            transition: all 0.4s;
+        }
+        .nav-icon:hover { transform: scale(1.2); box-shadow: 0 25px 50px rgba(255,105,180,0.6); }
+        .nav-icon.active { background: linear-gradient(45deg, #ff69b4, #ffd700); transform: scale(1.25); box-shadow: 0 0 50px #ffd700; }
+        
+        /* OVERLAY BASE - IDENTIK */
+        .content-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: transparent; z-index: 150;
+            opacity: 0; visibility: hidden; transition: opacity 0.6s ease;
+        }
+        .content-overlay.active { opacity: 1; visibility: visible; }
+        
+        /* KUCING + PANDA - IDENTIK */
+        .cat-container, .panda-container {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            transition: all 0.8s cubic-bezier(0.34,1.56,0.64,1);
+        }
+        .content-overlay.active .cat-container { transform: translate(-50%, -50%) scale(1); width: 90%; max-width: 850px; height: 85vh; padding: 40px; }
+        .content-overlay:not(.active) .cat-container { transform: translate(-50%, -50%) scale(0.8); }
+        .panda-container { width: 90%; max-width: 550px; height: 85vh; padding: 40px; }
+        .content-overlay.active .panda-container { transform: translate(-50%, -50%) scale(1); }
+        .content-overlay:not(.active) .panda-container { transform: translate(-50%, -50%) scale(0.8); }
+        
+        /* KUCING CSS - IDENTIK */
+        .cat-title {
+            position: absolute; top: 15px; left: 50%; transform: translateX(-50%);
+            font-size: 1.8em; font-weight: 600; color: rgba(255, 105, 180, 0.9);
+            text-shadow: 0 0 20px rgba(255, 105, 180, 0.6); letter-spacing: 2px;
+            z-index: 160;
+        }
+        .love-notes {
+            position: absolute; top: 90px; left: 0; width: 100%; height: calc(100% - 110px);
+            overflow: hidden;
+        }
+        .note-paper {
+            position: absolute; width: 130px; height: 90px; 
+            background: linear-gradient(135deg, #fff8e1, #ffe0b2);
+            border-radius: 10px; font-size: 0.8em; font-weight: 500;
+            color: #d32f2f; padding: 12px; text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4); 
+            border: 3px solid rgba(255,193,7,0.8);
+            cursor: grab; user-select: none; transition: all 0.2s; z-index: 155;
+        }
+        .note-paper:active { cursor: grabbing; box-shadow: 0 20px 45px rgba(255,105,180,0.7); transform: scale(1.15) !important; }
+        .note-paper.dragging { z-index: 200; box-shadow: 0 30px 60px rgba(255,105,180,0.9) !important; }
+        .note-paper:not(.dragging) { animation: flyNote 20s ease-in-out infinite; }
+        
+        /* PANDA CSS - IDENTIK */
+        .panda-scene {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 500px; height: 400px; cursor: pointer;
+            background: transparent;
+            border-radius: 35px; padding: 50px; 
+            border: 4px solid rgba(255,215,0,0.4);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.7), inset 0 0 50px rgba(255,215,0,0.1);
+        }
+        .panda-main {
+            position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+            font-size: 9em; z-index: 175;
+            transition: all 0.9s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        .panda-main.normal { transform: translate(-50%, -50%) scale(1); }
+        .panda-main.hugging { transform: translate(-50%, -50%) scale(1.3) rotate(10deg); }
+        .love-explosion { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 450px; height: 450px; opacity: 0; pointer-events: none; z-index: 180; }
+        .love-explosion.active { opacity: 1; animation: megaBurst 2.8s ease-out; }
+        @keyframes megaBurst { 0% { transform: translate(-50%, -50%) scale(0) rotate(0deg); opacity: 1; } 35% { transform: translate(-50%, -50%) scale(1.6) rotate(180deg); } 75% { transform: translate(-50%, -50%) scale(2.4) rotate(540deg); opacity: 0.7; } 100% { transform: translate(-50%, -50%) scale(3.2) rotate(720deg); opacity: 0; } }
+        .heart-explode { position: absolute; font-size: 2em; color: #ff69b4; text-shadow: 0 0 25px #ff1493; z-index: 185; }
+        .love-message {
+            position: absolute; bottom: 35px; left: 50%; transform: translateX(-50%) scale(0.9);
+            font-size: 2.2em; font-weight: 800; color: #DC143C;
+            text-shadow: 0 0 35px #FF69B4, 0 0 60px #FFD700;
+            text-align: center; opacity: 0; z-index: 190;
+            letter-spacing: 4px; text-transform: uppercase;
+            transition: all 0.7s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        .love-message.show { transform: translateX(-50%) scale(1.1); opacity: 1; animation: messageGlow 2s ease-in-out infinite alternate; }
+        @keyframes messageGlow { from { filter: drop-shadow(0 0 25px #FF69B4); } to { filter: drop-shadow(0 0 45px #FFD700) drop-shadow(0 0 65px #FF1493); } }
+        
+        /* UNICORN - IDENTIK 100% */
+        .unicorn-container {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 90%; max-width: 650px; height: 85vh; padding: 25px;
+            transition: all 0.8s cubic-bezier(0.34,1.56,0.64,1);
+            background: rgba(255,255,255,0.08); backdrop-filter: blur(20px);
+            border-radius: 30px; border: 3px solid rgba(255,215,0,0.3);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+        }
+        .content-overlay.active .unicorn-container { transform: translate(-50%, -50%) scale(1); }
+        .content-overlay:not(.active) .unicorn-container { transform: translate(-50%, -50%) scale(0.8); }
+        
+        .unicorn-dance-area {
+            position: absolute; top: 25px; left: 50%; transform: translateX(-50%);
+            width: 95%; height: 77%; background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(25px); border-radius: 25px;
+            border: 4px solid rgba(255,215,0,0.5);
+            overflow: hidden; cursor: pointer;
+            box-shadow: inset 0 0 50px rgba(255,215,0,0.1);
+        }
+        
+        .unicorn {
+            position: absolute; font-size: 5em; 
+            cursor: pointer; transition: all 0.3s ease;
+            filter: drop-shadow(0 0 20px #ff69b4); z-index: 170;
+            user-select: none;
+        }
+        .unicorn:hover { transform: scale(1.2) rotate(10deg); filter: drop-shadow(0 0 30px #ffd700); }
+        .unicorn.dancing {
+            animation: unicornDance 1.5s ease-in-out;
+            filter: drop-shadow(0 0 40px #ffd700) !important;
+        }
+        @keyframes unicornDance {
+            0% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.4) rotate(180deg); }
+            50% { transform: scale(1.6) rotate(360deg); }
+            75% { transform: scale(1.4) rotate(540deg); }
+            100% { transform: scale(1) rotate(720deg); }
+        }
+        
+        .unicorn-hearts {
+            position: absolute; pointer-events: none; z-index: 175;
+        }
+        .heart-pop { 
+            position: absolute; font-size: 1.8em; 
+            color: #ff69b4; text-shadow: 0 0 20px #ff1493;
+            animation: heartPop 1.2s ease-out forwards;
+        }
+        @keyframes heartPop {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+            50% { transform: translate(-50%, -50%) scale(1.5); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(0) translateY(-100px); opacity: 0; }
+        }
+        
+        .dance-count {
+            position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+            font-size: 2em; font-weight: 800; color: #DC143C;
+            text-shadow: 0 0 25px #FF69B4; z-index: 165;
+        }
+        
+        /* FOX MUSIC PLAYER - BARU! */
+        .fox-container {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 90%; max-width: 700px; height: 85vh; padding: 30px;
+            transition: all 0.8s cubic-bezier(0.34,1.56,0.64,1);
+            background: rgba(255,255,255,0.12); backdrop-filter: blur(25px);
+            border-radius: 35px; border: 3px solid rgba(255,215,0,0.5);
+            box-shadow: 0 35px 90px rgba(0,0,0,0.7);
+        }
+        .content-overlay.active .fox-container { transform: translate(-50%, -50%) scale(1); }
+        .content-overlay:not(.active) .fox-container { transform: translate(-50%, -50%) scale(0.8); }
+        
+        .fox-title {
+            position: absolute; top: 25px; left: 50%; transform: translateX(-50%);
+            font-size: 2.2em; font-weight: 800; color: #DC143C;
+            text-shadow: 0 0 30px #FF69B4, 0 0 50px #FFD700; letter-spacing: 3px;
+            z-index: 160;
+        }
+        
+        .fox-music-player {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 95%; height: 65%; display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+        }
+        
+        .fox-dj {
+            font-size: 13em; cursor: pointer; z-index: 175;
+            filter: drop-shadow(0 0 25px #ff69b4); transition: all 0.4s;
+            animation: foxBounce 2s ease-in-out infinite;
+        }
+        .fox-dj:hover { transform: scale(1.15) rotate(15deg); filter: drop-shadow(0 0 40px #ffd700); }
+        .fox-dj.playing { animation: foxParty 0.6s ease-in-out infinite; filter: drop-shadow(0 0 60px #ffd700); }
+        @keyframes foxBounce { 0%,100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.12) rotate(8deg); } }
+        @keyframes foxParty { 0% { transform: scale(1) rotate(0deg); } 25% { transform: scale(1.4) rotate(90deg); } 50% { transform: scale(1.6) rotate(180deg); } 75% { transform: scale(1.4) rotate(270deg); } 100% { transform: scale(1) rotate(360deg); } }
+        
+        .music-notes {
+            position: absolute; pointer-events: none; width: 100%; height: 100%; z-index: 170;
+        }
+        .music-note {
+            position: absolute; font-size: 1.8em; color: #ffd700;
+            text-shadow: 0 0 20px #ff69b4; animation: musicFloat 3s linear infinite;
+        }
+        @keyframes musicFloat {
+            0% { transform: translateY(100%) scale(0); opacity: 0; }
+            10% { opacity: 1; transform: scale(1); }
+            90% { opacity: 1; }
+            100% { transform: translateY(-120%) scale(1.3); opacity: 0; }
+        }
+        
+        .music-status {
+            position: absolute; bottom: 100px; left: 50%; transform: translateX(-50%);
+            font-size: 1.8em; font-weight: 700; color: #FFD700;
+            text-shadow: 0 0 20px #FF69B4; opacity: 0; transition: all 0.5s;
+        }
+        .music-status.show { opacity: 1; animation: pulseGlow 1.5s ease-in-out infinite; }
+        @keyframes pulseGlow { 0%,100% { filter: drop-shadow(0 0 15px #FFD700); } 50% { filter: drop-shadow(0 0 30px #FF69B4); } }
+        
+        .music-controls {
+            position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+            display: flex; gap: 25px;
+        }
+        .music-btn {
+            width: 75px; height: 75px; border-radius: 50%;
+            border: none; font-size: 2.2em; cursor: pointer;
+            backdrop-filter: blur(20px); transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+        .play-btn { background: linear-gradient(45deg, #ff69b4, #ffd700); color: #fff; }
+        .play-btn:hover { transform: scale(1.25); box-shadow: 0 20px 50px rgba(255,105,180,0.8); }
+        .stop-btn { background: linear-gradient(45deg, #ff4444, #cc0000); color: #fff; }
+        .stop-btn:hover { transform: scale(1.25) rotate(180deg); box-shadow: 0 20px 50px rgba(255,68,68,0.8); }
+        
+        /* BUTTONS - IDENTIK */
+        .close-btn, .reset-btn { 
+            position: absolute; top: 20px; width: 50px; height: 50px; 
+            border: none; border-radius: 50%; font-size: 1.4em;
+            cursor: pointer; transition: all 0.3s; z-index: 165;
+            backdrop-filter: blur(15px); font-weight: bold;
+        }
+        .close-btn { right: 20px; background: rgba(255,0,0,0.8); color: #fff; box-shadow: 0 8px 20px rgba(255,0,0,0.4); }
+        .close-btn:hover { background: #ff4444; transform: scale(1.1); }
+        .reset-btn { left: 20px; background: linear-gradient(45deg, #00ff88, #00cc66); color: #fff; box-shadow: 0 8px 20px rgba(0,255,136,0.4); }
+        .reset-btn:hover { background: linear-gradient(45deg, #00cc66, #00ff88); transform: scale(1.1) rotate(180deg); box-shadow: 0 12px 30px rgba(0,255,136,0.6); }
+        
+        @keyframes flyNote {
+            0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+            12% { transform: translate(15%, -8%) rotate(5deg) scale(1.02); }
+            25% { transform: translate(8%, -15%) rotate(-3deg) scale(0.98); }
+            38% { transform: translate(-10%, -5%) rotate(8deg) scale(1.05); }
+            50% { transform: translate(20%, 5%) rotate(-7deg) scale(1); }
+            62% { transform: translate(-5%, 12%) rotate(4deg) scale(0.97); }
+            75% { transform: translate(12%, -10%) rotate(-2deg) scale(1.03); }
+            88% { transform: translate(-8%, 8%) rotate(6deg) scale(1); }
+        } /* BUNNY NEW YEAR 2026 */
+.bunny-box {
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0.9);
+    width:85%;
+    max-width:600px;
+    padding:40px;
+    border-radius:30px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(25px);
+    border:3px solid rgba(255,215,0,0.6);
+    box-shadow:0 30px 80px rgba(0,0,0,0.6);
+    text-align:center;
+    animation:bunnyAppear 1s ease forwards;
+}
+
+@keyframes bunnyAppear {
+    from { opacity:0; transform:translate(-50%,-50%) scale(0.7); }
+    to { opacity:1; transform:translate(-50%,-50%) scale(1); }
+}
+
+.bunny-emoji {
+    font-size:6em;
+    animation:bunnyBounce 1.5s ease-in-out infinite;
+    filter:drop-shadow(0 0 25px #ff69b4);
+}
+
+@keyframes bunnyBounce {
+    0%,100% { transform:translateY(0) rotate(0deg); }
+    50% { transform:translateY(-15px) rotate(8deg); }
+}
+
+.bunny-text {
+    margin-top:20px;
+    font-size:1.6em;
+    font-weight:800;
+    color:#FFD700;
+    line-height:1.6;
+    text-shadow:0 0 20px #FF69B4, 0 0 40px #FFD700;
+}
+
+.fireworks {
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:160;
+}
+
+.firework {
+    position:absolute;
+    font-size:1.8em;
+    animation:firework 2.5s ease-out infinite;
+}
+
+@keyframes firework {
+    0% { transform:scale(0) translateY(0); opacity:1; }
+    50% { transform:scale(1.8) translateY(-120px); }
+    100% { transform:scale(0) translateY(-200px); opacity:0; }
+} 
+/* SIGNATURE & DEDICATION ADVANCED */
+.signature,
+.dedication,
+.love-date {
+    position: fixed;
+    bottom: 18px;
+    font-size: 0.8em;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    z-index: 50;
+    pointer-events: auto;
+    opacity: 0;
+    animation: fadeInText 2s ease forwards;
+}
+
+/* Fade in */
+@keyframes fadeInText {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* For Ezi */
+.dedication {
+    left: 25px;
+    color: #FFD700;
+    text-shadow: 0 0 15px #FF69B4, 0 0 25px #FFD700;
+    animation-delay: 1.2s;
+}
+
+/* Date */
+.love-date {
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,0.75);
+    text-shadow: 0 0 10px rgba(255,105,180,0.5);
+    animation-delay: 1.8s;
+}
+
+/* Edited by Traa (Hidden) */
+.signature {
+    right: 25px;
+    color: rgba(255,255,255,0.6);
+    cursor: pointer;
+    opacity: 0.15;
+    transition: all 0.5s ease;
+    animation-delay: 2.4s;
+}
+
+.signature.reveal {
+    opacity: 1;
+    text-shadow: 0 0 20px #FF69B4, 0 0 35px #FFD700;
+}
+
+/* Floating stars behind text */
+.signature-stars {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 80px;
+    pointer-events: none;
+    z-index: 40;
+}
+
+.signature-star {
+    position: absolute;
+    font-size: 0.8em;
+    opacity: 0.7;
+    animation: starFloat 6s linear infinite;
+}
+
+@keyframes starFloat {
+    from { transform: translateY(80px) scale(0); opacity: 0; }
+    30% { opacity: 1; }
+    to { transform: translateY(-40px) scale(1.2); opacity: 0; }
+}
+
+
+    </style>
+</head>
+<body>
+    <!-- LATAR BELAKANG - IDENTIK -->
+    <div class="stars-bg" id="stars"></div>
+    <div class="hearts-float" id="hearts"></div>
+    <div class="rocket-container" id="rockets"></div>
+    
+    <!-- 5 ICON HEWAN - IDENTIK -->
+    <div class="nav-container">
+        <div class="nav-icon active" data-target="cat">🐱</div>
+        <div class="nav-icon" data-target="panda">🐼</div>
+        <div class="nav-icon" data-target="unicorn">🦄</div>
+        <div class="nav-icon" data-target="fox">🦊</div>
+        <div class="nav-icon" data-target="bunny">🐰</div>
+    </div>
+    
+    <!-- KUCING KERTAS - IDENTIK -->
+    <div id="cat-overlay" class="content-overlay">
+        <div class="cat-container">
+            <h2 class="cat-title">🐱 Kertas Cintaku 💕</h2>
+            <button class="close-btn">✕</button>
+            <div class="love-notes" id="love-notes"></div>
+        </div>
+    </div>
+    
+    <!-- PANDA - IDENTIK -->
+    <div id="panda-overlay" class="content-overlay">
+        <div class="panda-container">
+            <button class="reset-btn" id="reset-btn-panda">🔄</button>
+            <button class="close-btn">✕</button>
+            <div class="panda-scene" id="panda-scene">
+                <div class="panda-main normal" id="panda-main">🐼</div>
+                <div class="love-explosion" id="love-explosion"></div>
+                <div class="love-message" id="love-message">PELUKAN!</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- UNICORN LOVE DANCE - IDENTIK -->
+    <div id="unicorn-overlay" class="content-overlay">
+        <div class="unicorn-container">
+            <button class="reset-btn" id="reset-btn-unicorn">🔄</button>
+            <button class="close-btn">✕</button>
+            <div class="unicorn-dance-area" id="unicorn-dance-area">
+                <div class="dance-count" id="dance-count">Klik: 0 💖</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOX MUSIC PLAYER - BARU! -->
+    <div id="fox-overlay" class="content-overlay">
+        <div class="fox-container">
+            <h2 class="fox-title">🦊 Fox Music Love 🎵💖</h2>
+            <button class="reset-btn" id="reset-btn-fox">🔄</button>
+            <button class="close-btn">✕</button>
+            
+            <div class="fox-music-player">
+                <div class="fox-dj" id="fox-dj">🦊</div>
+                <div class="music-notes" id="music-notes"></div>
+                <div class="music-status" id="music-status">MUSIC ON 🎶</div>
+            </div>
+            
+            <div class="music-controls">
+                <button class="music-btn play-btn" id="play-btn">▶️</button>
+                <button class="music-btn stop-btn" id="stop-btn">⏹️</button>
+            </div>
+        </div>
+    </div> 
+
+    <!-- BUNNY NEW YEAR 2026 -->
+<div id="bunny-overlay" class="content-overlay">
+    <div class="fox-container">
+        <button class="close-btn">✕</button>
+
+        <div class="fireworks" id="fireworks"></div>
+
+        <div class="bunny-box">
+            <div class="bunny-emoji">🐰🎆</div>
+
+            <div class="bunny-text">
+                🎉 Selamat Tahun Baru 2026 Sayang 💖<br><br>
+                Terima kasih sudah menjadi<br>
+                bagian terindah di hidupku ✨<br><br>
+                Semoga tahun ini penuh tawa,<br>
+                mimpi yang tercapai,<br>
+                dan cinta kita makin kuat 💕<br><br>
+                Aku selalu memilih kamu,<br>
+                hari ini, esok, dan seterusnya 🤍
+            </div>
+        </div>
+    </div>
+</div>
+<!-- SIGNATURE AREA -->
+<div class="dedication">💌 For Ezi</div>
+
+<div class="love-date">
+    ✨ Des 2024 — Des 2025 ✨
+</div>
+
+<div class="signature" id="signature">
+    ✦ Edited by Traa
+</div>
+
+<div class="signature-stars" id="signature-stars"></div>
+
+<audio id="bg-music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+
+
+    
+    
+    <script>
+        
+        // LATAR BELAKANG - IDENTIK
+        for(let i = 0; i < 200; i++) {
+            const star = document.createElement('div');
+            star.className = `star ${['tiny','small','medium'][Math.floor(Math.random()*3)]}`;
+            star.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s`;
+            document.getElementById('stars').appendChild(star);
+        }
+        
+        const heartTypes = ['💖','💕','💗','💝'];
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = heartTypes[Math.floor(Math.random()*4)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (12 + Math.random()*6) + 's';
+            document.getElementById('hearts').appendChild(heart);
+            setTimeout(() => heart.remove(), 20000);
+        }, 1200);
+        
+        const paths = ['path1','path2','path3'];
+        function createRocket() {
+            const rocket = document.createElement('div');
+            rocket.className = `rocket ${paths[Math.floor(Math.random()*3)]}`;
+            rocket.innerHTML = '🚀';
+            document.getElementById('rockets').appendChild(rocket);
+            setTimeout(() => rocket.remove(), 25000);
+        }
+        setInterval(createRocket, 2500);
+        
+        // KUCING - IDENTIK
+        const loveMessages = ["Kamu senyumku 💕","Cintaku tak terbatas ✨","Bersamamu surga ❤️","Kamu alasan bahagia 🐱","Hatiku untukmu 💖","Kamu bintangku 🌟","Pelukmu terbaik 🤗","Kamu mimpi indah 😍","Cinta kita abadi ∞","Hatiku berdetak 💓"];
+        const notesContainer = document.getElementById('love-notes');
+        let draggedNote = null, dragOffset = { x: 0, y: 0 };
+        loveMessages.forEach((msg, index) => {
+            const note = document.createElement('div');
+            note.className = 'note-paper'; note.textContent = msg; note.draggable = true;
+            note.style.left = (Math.random() * 70 + 15) + '%'; note.style.top = (Math.random() * 60 + 10) + '%';
+            note.style.animationDelay = (index * 0.5) + 's';
+            note.addEventListener('dragstart', (e) => { draggedNote = note; note.classList.add('dragging'); const rect = note.getBoundingClientRect(); dragOffset.x = e.clientX - rect.left; dragOffset.y = e.clientY - rect.top; });
+            note.addEventListener('dragend', () => { note.classList.remove('dragging'); draggedNote = null; });
+            notesContainer.appendChild(note);
+        });
+        notesContainer.addEventListener('dragover', (e) => e.preventDefault());
+        notesContainer.addEventListener('drop', (e) => {
+            e.preventDefault(); if (draggedNote) {
+                const rect = notesContainer.getBoundingClientRect();
+                const x = (e.clientX - rect.left - dragOffset.x) / rect.width * 100;
+                const y = (e.clientY - rect.top - dragOffset.y) / rect.height * 100;
+                draggedNote.style.left = Math.max(0, Math.min(100, x)) + '%';
+                draggedNote.style.top = Math.max(0, Math.min(100, y)) + '%';
+            }
+        });
+        
+        // PANDA - IDENTIK
+        const pandaScene = document.getElementById('panda-scene');
+        const pandaMain = document.getElementById('panda-main');
+        const loveExplosion = document.getElementById('love-explosion');
+        const loveMessage = document.getElementById('love-message');
+        const resetBtnPanda = document.getElementById('reset-btn-panda');
+        let hugCount = 0;
+        
+        resetBtnPanda.onclick = (e) => {
+            e.stopPropagation();
+            hugCount = 0;
+            loveMessage.classList.remove('show');
+            pandaMain.classList.remove('hugging');
+            pandaMain.classList.add('normal');
+            loveExplosion.innerHTML = '';
+            resetBtnPanda.style.background = 'linear-gradient(45deg, #ff4444, #cc0000)';
+            setTimeout(() => {
+                resetBtnPanda.style.background = 'linear-gradient(45deg, #00ff88, #00cc66)';
+            }, 300);
+        };
+        
+        pandaScene.onclick = () => {
+            if (!pandaMain.classList.contains('hugging')) {
+                hugCount++;
+                pandaMain.classList.remove('normal');
+                pandaMain.classList.add('hugging');
+                
+                for(let i = 0; i < 45; i++) {
+                    setTimeout(() => {
+                        const heart = document.createElement('div');
+                        heart.className = 'heart-explode';
+                        heart.innerHTML = ['💖','💕','💝','❤️','💗','💓'][Math.floor(Math.random()*6)];
+                        loveExplosion.appendChild(heart);
+                        
+                        const angle = (i / 45) * Math.PI * 2;
+                        const velocity = 1200 + Math.random() * 800;
+                        const distance = 220 + Math.random() * 120;
+                        
+                        heart.animate([
+                            { transform: 'translate(-50%, -50%) scale(0)', opacity: 1 },
+                            { transform: `translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px) scale(1.8) rotate(720deg)`, opacity: 0 }
+                        ], { duration: velocity, easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)' }).onfinish = () => heart.remove();
+                    }, i * 55);
+                }
+                
+                setTimeout(() => {
+                    loveMessage.classList.add('show');
+                    loveMessage.textContent = hugCount === 1 ? 'PELUKAAN 1! 💕' : 
+                                             hugCount === 2 ? 'PELUKAAN 2! 🔥' : 
+                                             hugCount === 3 ? 'PELUKAAN 3! ✨' :
+                                             `PELUKAAN ${hugCount}! 💖`;
+                }, 500);
+                
+                setTimeout(() => {
+                    pandaMain.classList.remove('hugging');
+                    pandaMain.classList.add('normal');
+                    loveMessage.classList.remove('show');
+                }, 2800);
+            }
+        };
+        
+        // UNICORN - IDENTIK
+        const danceArea = document.getElementById('unicorn-dance-area');
+        const danceCountEl = document.getElementById('dance-count');
+        const resetBtnUnicorn = document.getElementById('reset-btn-unicorn');
+        let danceCount = 0;
+        let spawnInterval;
+        
+        function spawnUnicorn() {
+            const unicorn = document.createElement('div');
+            unicorn.className = 'unicorn';
+            unicorn.innerHTML = '🦄';
+            unicorn.style.left = (Math.random() * 80 + 10) + '%';
+            unicorn.style.top = (Math.random() * 80 + 10) + '%';
+            danceArea.appendChild(unicorn);
+            
+            unicorn.onclick = () => {
+                danceCount++;
+                danceCountEl.textContent = `Klik: ${danceCount} 💖`;
+                
+                // Unicorn dance!
+                unicorn.classList.add('dancing');
+                
+                // Hati meledak!
+                for(let i = 0; i < 12; i++) {
+                    setTimeout(() => {
+                        const heart = document.createElement('div');
+                        heart.className = 'heart-pop';
+                        heart.innerHTML = ['💖','💕','💝','✨','🌟','💫'][Math.floor(Math.random()*6)];
+                        heart.style.left = unicorn.style.left;
+                        heart.style.top = unicorn.style.top;
+                        danceArea.appendChild(heart);
+                        
+                        setTimeout(() => heart.remove(), 1200);
+                    }, i * 80);
+                }
+                
+                setTimeout(() => {
+                    unicorn.remove();
+                }, 1500);
+            };
+            
+            // Auto hilang kalau ga diklik
+            setTimeout(() => {
+                if (unicorn.parentNode && !unicorn.classList.contains('dancing')) {
+                    unicorn.remove();
+                }
+            }, 8000);
+        }
+        
+        // Start spawn interval
+        spawnInterval = setInterval(spawnUnicorn, 3000);
+        
+        resetBtnUnicorn.onclick = (e) => {
+            e.stopPropagation();
+            danceCount = 0;
+            danceCountEl.textContent = 'Klik: 0 💖';
+            danceArea.innerHTML = '<div class="dance-count" id="dance-count">Klik: 0 💖</div>';
+            clearInterval(spawnInterval);
+            resetBtnUnicorn.style.background = 'linear-gradient(45deg, #ff4444, #cc0000)';
+            setTimeout(() => {
+                resetBtnUnicorn.style.background = 'linear-gradient(45deg, #00ff88, #00cc66)';
+                spawnInterval = setInterval(spawnUnicorn, 3000); // Restart spawn
+            }, 300);
+        };
+
+        // FOX MUSIC PLAYER - BARU!
+        const foxDj = document.getElementById('fox-dj');
+        const playBtn = document.getElementById('play-btn');
+        const stopBtn = document.getElementById('stop-btn');
+        const musicNotes = document.getElementById('music-notes');
+        const musicStatus = document.getElementById('music-status');
+        const resetBtnFox = document.getElementById('reset-btn-fox');
+        let isPlaying = false;
+        let noteInterval;
+        
+        playBtn.onclick = () => {
+            if (!isPlaying) {
+                isPlaying = true;
+                foxDj.classList.add('playing');
+                playBtn.innerHTML = '⏸️';
+                musicStatus.textContent = 'PARTY TIME! 🎉';
+                musicStatus.classList.add('show');
+                createMusicNotes();
+            } else {
+                isPlaying = false;
+                foxDj.classList.remove('playing');
+                playBtn.innerHTML = '▶️';
+                musicStatus.textContent = 'MUSIC OFF 😴';
+                clearInterval(noteInterval);
+                musicNotes.innerHTML = '';
+                setTimeout(() => musicStatus.classList.remove('show'), 1000);
+            }
+        };
+        
+        stopBtn.onclick = () => {
+            isPlaying = false;
+            foxDj.classList.remove('playing');
+            playBtn.innerHTML = '▶️';
+            musicStatus.textContent = 'STOPPED ⏹️';
+            musicStatus.classList.add('show');
+            clearInterval(noteInterval);
+            musicNotes.innerHTML = '';
+            setTimeout(() => {
+                musicStatus.classList.remove('show');
+                musicStatus.textContent = 'MUSIC OFF 😴';
+            }, 1500);
+        };
+        
+        function createMusicNotes() {
+            noteInterval = setInterval(() => {
+                const note = document.createElement('div');
+                note.className = 'music-note';
+                note.innerHTML = ['♪','♫','🎵','🎶','✨','💖','🌟','⭐'][Math.floor(Math.random()*8)];
+                note.style.left = (20 + Math.random() * 60) + '%';
+                note.style.animationDuration = (2 + Math.random()*1.5) + 's';
+                musicNotes.appendChild(note);
+                setTimeout(() => note.remove(), 3500);
+            }, 400);
+        }
+        
+        resetBtnFox.onclick = (e) => {
+            e.stopPropagation();
+            isPlaying = false;
+            foxDj.classList.remove('playing');
+            playBtn.innerHTML = '▶️';
+            musicStatus.classList.remove('show');
+            clearInterval(noteInterval);
+            musicNotes.innerHTML = '';
+            resetBtnFox.style.background = 'linear-gradient(45deg, #ff4444, #cc0000)';
+            setTimeout(() => {
+                resetBtnFox.style.background = 'linear-gradient(45deg, #00ff88, #00cc66)';
+            }, 300);
+        };
+        
+        // NAVIGATION - SEMUA BERFUNGSI!
+        document.querySelectorAll('.nav-icon').forEach(icon => {
+            icon.onclick = () => {
+                document.querySelectorAll('.nav-icon').forEach(i => i.classList.remove('active'));
+                document.querySelectorAll('.content-overlay').forEach(o => o.classList.remove('active'));
+                icon.classList.add('active');
+                const target = icon.dataset.target + '-overlay';
+                const overlay = document.getElementById(target);
+                if (overlay) overlay.classList.add('active');
+            };
+        });
+        
+        document.querySelectorAll('.close-btn').forEach(btn => {
+            btn.onclick = (e) => {
+                e.stopPropagation();
+                document.querySelectorAll('.content-overlay').forEach(o => o.classList.remove('active'));
+                document.querySelectorAll('.nav-icon').forEach(i => i.classList.remove('active'));
+                document.querySelector('.nav-icon[data-target="cat"]').classList.add('active');
+            };
+        }); /* FIREWORKS BUNNY */
+const fireworks = document.getElementById('fireworks');
+const fireIcons = ['🎆','✨','💥','🎇','💖','🌟'];
+
+function spawnFirework() {
+    if (!fireworks) return;
+    const fw = document.createElement('div');
+    fw.className = 'firework';
+    fw.innerHTML = fireIcons[Math.floor(Math.random()*fireIcons.length)];
+    fw.style.left = Math.random()*90 + '%';
+    fw.style.top = Math.random()*80 + '%';
+    fw.style.animationDuration = (2 + Math.random()) + 's';
+    fireworks.appendChild(fw);
+    setTimeout(() => fw.remove(), 2500);
+}
+
+setInterval(spawnFirework, 500);
+
+/* STAR FLOAT BACKGROUND FOR SIGNATURE */
+const starWrap = document.getElementById('signature-stars');
+const starIcons = ['✨','⭐','💫','🌟'];
+
+setInterval(() => {
+    const star = document.createElement('div');
+    star.className = 'signature-star';
+    star.innerHTML = starIcons[Math.floor(Math.random()*starIcons.length)];
+    star.style.left = Math.random()*100 + '%';
+    star.style.animationDuration = (5 + Math.random()*3) + 's';
+    starWrap.appendChild(star);
+    setTimeout(() => star.remove(), 7000);
+}, 800);
+
+/* HIDDEN SIGNATURE CLICK */
+const signature = document.getElementById('signature');
+signature.addEventListener('click', () => {
+    signature.classList.toggle('reveal');
+});
+
+const bgMusic = document.getElementById('bg-music');
+bgMusic.volume = 0.3;
+
+let musicStarted = false;
+function startMusic() {
+    if (!musicStarted) {
+        bgMusic.play();
+        musicStarted = true;
+        document.removeEventListener('click', startMusic);
+    }
+}
+document.addEventListener('click', startMusic);
+
+        
+        
+    </script>
+</body>
+</html>
